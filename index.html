@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Дәріхана есебі — дәріхана тауарлары мен рецептерін есепке алу</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Басты бет">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 4h6v9h9v6h-9v9h-6v-9H4v-6h9z"/></svg></span>
+        <span><b>дәріхана</b><small>есеп жүйесі</small></span>
+      </a>
+      <div class="nav-label">ЖҰМЫС АЙМАҒЫ</div>
+      <nav class="main-nav" aria-label="Негізгі мәзір">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Шолу</button>
+        <button class="nav-item" data-view="products"><span class="nav-icon">▦</span>Тауарлар</button>
+        <button class="nav-item" data-view="prescriptions"><span class="nav-icon">▤</span>Рецепттер</button>
+        <button class="nav-item" data-view="sales"><span class="nav-icon">₸</span>Сату және босату</button><button class="nav-item" data-view="suppliers"><span class="nav-icon">⇩</span>Жеткізушілер</button><button class="nav-item" data-view="reports"><span class="nav-icon">▥</span>Есептер</button><button class="nav-item" data-view="activity"><span class="nav-icon">↗</span>Операциялар журналы</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><div><b>Оқу нұсқасы</b><small>Деректер осы браузерде сақталады</small></div></div>
+        <div class="profile"><div class="avatar">АА</div><div><label for="roleSelect" style="display:none">Рөл</label><select id="roleSelect" aria-label="Рөлді таңдау"><option value="Әкімші">Әкімші</option><option value="Фармацевт">Фармацевт</option><option value="Қоймашы">Қоймашы</option><option value="Дәрігер (демо)">Дәрігер (демо)</option></select><small id="roleCaption">Дәріхана меңгерушісі</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Мәзірді ашу">☰</button>
+        <div class="crumb">Дәріхана <span>/</span> <b id="crumbLabel">Шолу</b></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><select id="languageSelect" aria-label="Тіл"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select><button class="icon-button" id="helpBtn" aria-label="Ақпарат">?</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="page-heading"><div><div class="eyebrow">ДӘРІХАНАНЫ БАСҚАРУ</div><h1>Қайырлы күн!</h1><p>Қойма мен рецепттер бойынша ағымдағы жағдай.</p></div><button class="button primary" data-open="product">＋ Тауар қосу</button></div>
+        <div class="metrics">
+          <article class="metric"><div class="metric-top"><span>Қоймадағы тауарлар</span><span class="metric-icon green">▦</span></div><strong id="metricProducts">0</strong><small><span class="metric-muted">ассортимент атауы</span></small></article>
+          <article class="metric"><div class="metric-top"><span>Қойма құны</span><span class="metric-icon blue">₸</span></div><strong id="metricValue">0 ₸</strong><small><span class="metric-muted">сатып алу бағасымен</span></small></article>
+          <article class="metric"><div class="metric-top"><span>Рецепттер</span><span class="metric-icon violet">▤</span></div><strong id="metricRx">0</strong><small><span class="metric-muted">белсенді есеп жазбасы</span></small></article>
+          <article class="metric"><div class="metric-top"><span>Назар аудару керек</span><span class="metric-icon amber">!</span></div><strong id="metricAttention">0</strong><small><span class="metric-muted">аз қалдық немесе мерзімі жақын</span></small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel stock-panel"><div class="panel-heading"><div><h2>Қоймадағы тауарлар</h2><p>FEFO, МНН, ең аз қалдық және жарамдылық мерзімі</p></div><button class="text-button" data-goto="products">Барлығын көру <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>ТАУАР</th><th>САНАТ</th><th>ҚАЛДЫҚ</th><th>МЕРЗІМІ</th><th></th></tr></thead><tbody id="dashboardProductRows"></tbody></table></div><div class="empty-state hidden" id="dashboardProductEmpty">Әзірге тауар жоқ. «Тауар қосу» батырмасымен бастаңыз.</div></section>
+          <section class="panel activity-panel"><div class="panel-heading"><div><h2>Соңғы операциялар</h2><p>Жүйедегі өзгерістер</p></div><button class="text-button" data-goto="activity">Журнал <span>→</span></button></div><div class="activity-list" id="dashboardActivity"></div></section>
+        </div>
+        <div class="disclaimer"><span>i</span><p>Бұл оқу жобасының демонстрациялық нұсқасы. Мұнда нақты пациент деректерін немесе медициналық ақпаратты енгізбеңіз.</p></div>
+      </section>
+
+      <section class="view" id="view-sales"><div class="page-heading"><div><div class="eyebrow">КАССА</div><h1>Сату және рецепт бойынша босату</h1><p>Демо-кассада тауарды таңдаңыз және рецептті тексеріңіз.</p></div></div><div class="toolbar"><label class="search"><span>⌕</span><input id="saleSearch" type="search" placeholder="Тауар немесе МНН бойынша іздеу"></label><input id="barcodeInput" placeholder="Штрих-код / рецепт QR нөмірі"><button class="button quiet" id="scanCode">Кодты тексеру</button><button class="button quiet" id="scanCamera">Камерамен сканерлеу</button></div><div class="dashboard-grid"><section class="panel full-panel"><div class="panel-heading"><div><h2>FEFO бойынша ұсыныс</h2><p>Алдымен мерзімі ертерек партияны босату ұсынылады</p></div></div><div id="fefoList" class="activity-list"></div></section><section class="panel full-panel"><div class="panel-heading"><div><h2>Себет / босату</h2><p>Рецепт саны, қолжетімді қалдық және тексеру ескертуі</p></div></div><div id="saleCatalog" class="activity-list"></div><div class="disclaimer"><span>i</span><p>Дәрілік өзара әсерлер автоматты түрде медициналық бағаланбайды. Клиникалық анықтамамен және фармацевтпен қолмен тексеріңіз.</p></div></section><section class="panel qr-panel"><div class="panel-heading"><div><h2>QR рецепті (демо)</h2><p>RX-26011 · тек ойдан шығарылған жазба</p></div></div><img src="demo-rx-qr.png" alt="RX-26011 демо рецептінің QR-коды"><p>Камера сканерімен тексеруге немесе кодты қолмен енгізуге арналған.</p></section></div></section>
+      <section class="view" id="view-products">
+        <div class="page-heading"><div><div class="eyebrow">ҚОЙМА</div><h1>Тауарлар</h1><p>Дәрілік заттар мен дәріхана ассортиментінің есебі.</p></div><button class="button primary" data-open="product">＋ Тауар қосу</button></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="productSearch" type="search" placeholder="Атауы, МНН немесе өндіруші" aria-label="Тауар іздеу"></label><select id="categoryFilter" aria-label="Санат бойынша сүзгі"><option value="all">Барлық санат</option></select><select id="stockFilter" aria-label="Қалдық бойынша сүзгі"><option value="all">Барлық қалдық</option><option value="low">Аз қалдық</option><option value="expiring">Мерзімі жақын</option></select></div>
+        <section class="panel full-panel"><div class="table-wrap"><table><thead><tr><th>ТАУАР АТАУЫ</th><th>САНАТ</th><th>ӨНДІРУШІ / МНН</th><th>ҚАЛДЫҚ</th><th>БАҒАСЫ</th><th>ЖАРАМДЫЛЫҚ МЕРЗІМІ</th><th>САҚТАУ</th><th>ӘРЕКЕТ</th></tr></thead><tbody id="productRows"></tbody></table></div><div class="empty-state hidden" id="productsEmpty">Іздеуге сай тауар табылмады.</div><div class="table-footer"><span id="productCount"></span><button class="button quiet" id="exportProducts">CSV жүктеу</button></div><div class="panel-heading"><div><h2>Партиялар және FEFO кезегі</h2><p>Жарамдылық шегі: 30/60 күн. Қызыл: өткені, сары: жақындауы.</p></div></div><div id="stockBatches" class="activity-list"></div></section>
+      </section>
+
+      <section class="view" id="view-suppliers"><div class="page-heading"><div><div class="eyebrow">ЖЕТКІЗУ ЖӘНЕ ҚАБЫЛДАУ</div><h1>Жеткізушілер мен кіріс</h1><p>Келіп түскен демо партияны қоймаға қабылдау.</p></div><button class="button primary" id="receiveBtn">＋ Партия қабылдау</button></div><section class="panel full-panel"><div class="table-wrap"><table><thead><tr><th>ЖЕТКІЗУШІ</th><th>ТАУАР / МНН</th><th>СЕРИЯ</th><th>САНЫ</th><th>ЖАРАМДЫЛЫҚ</th><th>САҚТАУ ШАРТЫ</th></tr></thead><tbody id="batchRows"></tbody></table></div></section></section>
+      <section class="view" id="view-reports"><div class="page-heading"><div><div class="eyebrow">АНАЛИТИКА</div><h1>Есептер</h1><p>Демонстрациялық сатылым, қалдық және мерзімдер статистикасы.</p></div><button class="button quiet" id="exportReport">CSV есебін жүктеу</button><button class="button quiet" id="notifyDemo">Смена есебін Telegram / Email арқылы</button></div><div class="metrics"><article class="metric"><div class="metric-top"><span>Бүгінгі түсім</span></div><strong id="reportSales">0 ₸</strong></article><article class="metric"><div class="metric-top"><span>Төмен қор</span></div><strong id="reportLow">0</strong></article><article class="metric"><div class="metric-top"><span>Мерзімі ≤ 60 күн</span></div><strong id="reportExpiry">0</strong></article><article class="metric"><div class="metric-top"><span>Демо босатулар</span></div><strong id="reportRx">0</strong></article></div><section class="panel"><div class="panel-heading"><div><h2>Қайта тапсырыс тізімі</h2><p>Қалдық минимумнан төмен тауарлар</p></div></div><div id="reorderList" class="activity-list"></div></section><div class="disclaimer"><span>i</span><p>Қаржылық сандар синтетикалық демо-деректерге негізделген.</p></div></section>
+      <section class="view" id="view-prescriptions">
+        <div class="page-heading"><div><div class="eyebrow">ЕСЕПКЕ АЛУ</div><h1>Рецепттер</h1><p>Рецепт бойынша босатылған тауарлар туралы есеп жазбалары.</p></div><button class="button primary" data-open="prescription">＋ Рецепт тіркеу</button></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="rxSearch" type="search" placeholder="Рецепт, дәрі немесе дәрігер" aria-label="Рецепт іздеу"></label><select id="rxStatusFilter" aria-label="Рецепт күйі"><option value="all">Барлық күй</option><option value="Жаңа">Жаңа</option><option value="Босатылды">Босатылды</option></select></div>
+        <section class="panel full-panel"><div class="table-wrap"><table><thead><tr><th>№ РЕЦЕПТ</th><th>ПАЦИЕНТ (ДЕМО)</th><th>ЕМХАНА</th><th>ДӘРІ-ДӘРМЕК</th><th>МАКС. / ҚАЛДЫҚ</th><th>ДӘРІГЕР</th><th>ЖАРАМДЫ</th><th>КҮЙІ</th><th>ӘРЕКЕТ</th></tr></thead><tbody id="rxRows"></tbody></table></div><div class="empty-state hidden" id="rxEmpty">Рецепттер табылмады.</div><div class="table-footer"><span id="rxCount"></span></div></section>
+        <div class="disclaimer"><span>i</span><p>Демонстрацияда рецепт жолдары тек есеп жүргізуді көрсету үшін берілген. Жүйе жорын немесе тағайындауды тексермейді.</p></div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="page-heading"><div><div class="eyebrow">ТАРИХ</div><h1>Операциялар журналы</h1><p>Қойма мен рецепттерге енгізілген соңғы өзгерістер.</p></div><button class="button quiet" id="resetDemo">Демо деректерін қалпына келтіру</button></div>
+        <section class="panel full-panel"><div class="activity-list journal" id="activityRows"></div><div class="empty-state hidden" id="activityEmpty">Әзірге операциялар жоқ.</div></section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><div class="eyebrow" id="modalEyebrow">ЖАҢА ЖАЗБА</div><h2 id="modalTitle"></h2></div><button class="close-button" id="closeModal" aria-label="Терезені жабу">×</button></div><form id="entryForm"><div class="form-grid" id="formFields"></div><div class="form-error hidden" id="formError"></div><div class="modal-actions"><button type="button" class="button quiet" id="cancelModal">Болдырмау</button><button type="submit" class="button primary" id="saveEntry">Сақтау</button></div></form></section></div>
+  <div class="modal-backdrop hidden" id="cameraBackdrop"><section class="modal"><div class="modal-heading"><h2>QR / штрих-код сканері</h2><button class="close-button" id="closeCamera">×</button></div><video id="cameraVideo" autoplay muted playsinline style="width:100%;border-radius:10px;background:#111"></video><p id="cameraStatus">Камера тек осы батырманы басқанда сұралады.</p></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
